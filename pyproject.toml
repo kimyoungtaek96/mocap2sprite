@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mocap2sprite"
+description = "Turn walk/run motion capture (BVH, ASF/AMC) into looping 2D side-view poses for sprites"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "Pillow>=9.1"]
+keywords = ["bvh", "mocap", "sprite", "pixel-art", "walk-cycle", "gamedev", "openpose"]
+dynamic = ["version"]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+mocap2sprite = "mocap2sprite.cli:main"
+
+[project.urls]
+Repository = "https://github.com/kimyoungtaek96/mocap2sprite"
+
+[tool.setuptools.dynamic]
+version = { attr = "mocap2sprite.__version__" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "examples"]
